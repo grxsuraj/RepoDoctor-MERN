@@ -16,12 +16,28 @@ test('compares numeric stable versions, rejects range and prerelease',()=>{
   assert.equal(compareVersion('^1.0.0','2.0.0'),'unavailable');
   assert.equal(compareVersion('1.0.0-beta.1','2.0.0'),'unavailable');
 });
+test('rejects leading-zero versions and compares large numeric components exactly',()=>{
+  assert.equal(compareVersion('01.0.0','2.0.0'),'unavailable');
+  assert.equal(compareVersion('1.2.3\n','2.0.0'),'unavailable');
+  assert.equal(compareVersion('9007199254740992.0.0','9007199254740993.0.0'),'outdated');
+  assert.equal(compareVersion('9007199254740993.0.0','9007199254740992.0.0'),'current');
+});
 test('uses exact lockfile versions and does not invent unresolved versions',()=>{
   assert.deepEqual(getLockedVersion({packages:{'node_modules/react':{version:'18.3.1'}}},'react','^18.0.0'),{version:'18.3.1',source:'lockfile'});
   assert.equal(getLockedVersion(null,'react','^18.0.0').version,null);
 });
+test('reads npm v1 and v2 lockfile dependency versions',()=>{
+  assert.deepEqual(getLockedVersion({dependencies:{react:{version:'18.3.1'}}},'react','^18.0.0'),{version:'18.3.1',source:'lockfile'});
+  assert.deepEqual(getLockedVersion({packages:{'node_modules/react':{version:'18.3.1'}},dependencies:{react:{version:'18.3.0'}}},'react','^18.0.0'),{version:'18.3.1',source:'lockfile'});
+});
 test('excludes not applicable and unavailable checks from score',()=>{
-  assert.deepEqual(scoreChecks([{weight:10,status:'pass'},{weight:10,status:'warn'},{weight:80,status:'na'}]),{earned:10,possible:20,score:50});
+  assert.deepEqual(scoreChecks([{weight:10,status:'pass'},{weight:10,status:'warn'},{weight:40,status:'na'},{weight:40,status:'unavailable'}]),{earned:10,possible:20,score:50});
+});
+test('counts dependency freshness once when multiple dependencies are outdated',()=>{
+  const project={path:'package.json',dir:'',lockPresent:true,manifest:{dependencies:{dotenv:'1.0.0',react:'18.0.0'},devDependencies:{vite:'6.0.0'},scripts:{start:'node index.js',build:'vite build',test:'node --test'}}};
+  const checks=makeChecks({paths:['README.md','LICENSE','.gitignore','package.json','package-lock.json','.env.example'],projects:[project],discovered:1,complete:true,dependencies:{items:Array.from({length:5},()=>({status:'outdated'})),omitted:0}});
+  assert.equal(checks.find(c=>c.id==='fresh').status,'warn');
+  assert.deepEqual(scoreChecks(checks),{earned:90,possible:100,score:90});
 });
 test('frontend dev script passes launch validation',()=>{
   const checks=makeChecks({paths:['frontend/package.json','frontend/package-lock.json'],projects:[{path:'frontend/package.json',dir:'frontend',manifest:{scripts:{dev:'vite',build:'vite build'},dependencies:{react:'18.3.1'}},lockPresent:true}],discovered:1,complete:true,dependencies:{items:[],omitted:0}});

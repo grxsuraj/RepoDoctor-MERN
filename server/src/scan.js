@@ -54,11 +54,14 @@ export function manifestPaths(tree) {
   return tree.filter(x => x.type === 'blob' && x.path.split('/').at(-1) === 'package.json' && !isIgnored(x.path)).map(x => x.path).sort((a,b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
 }
 
-const stableVersion = value => typeof value === 'string' && /^\d+\.\d+\.\d+$/.test(value);
+const stableVersion = value => typeof value === 'string' && value.trim() === value && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value);
 export function compareVersion(current, latest) {
   if (!stableVersion(current) || !stableVersion(latest)) return 'unavailable';
-  const a = current.split('.').map(Number), b = latest.split('.').map(Number);
-  for (let i=0; i<3; i++) if (a[i] !== b[i]) return a[i] < b[i] ? 'outdated' : 'current';
+  const a = current.split('.'), b = latest.split('.');
+  for (let i=0; i<3; i++) {
+    if (a[i].length !== b[i].length) return a[i].length < b[i].length ? 'outdated' : 'current';
+    if (a[i] !== b[i]) return a[i] < b[i] ? 'outdated' : 'current';
+  }
   return 'current';
 }
 export function getLockedVersion(lock, name, declared) {
