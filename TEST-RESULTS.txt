@@ -1,0 +1,39 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repodoctor-api@1.0.0 test
+> node --test
+
+✔ accepts exact public GitHub repository URLs (2.059469ms)
+✔ rejects unsafe and non-repository URL forms (0.646233ms)
+✔ discovers nested manifests and excludes generated directories (12.436749ms)
+✔ compares numeric stable versions, rejects range and prerelease (0.432822ms)
+✔ uses exact lockfile versions and does not invent unresolved versions (0.266947ms)
+✔ excludes not applicable and unavailable checks from score (0.258706ms)
+✔ frontend dev script passes launch validation (0.887374ms)
+✔ dependency lookup failure is unavailable but other entries survive (3.646491ms)
+✔ transient lookup retries once (305.8567ms)
+✔ permanent lookup failures do not retry (0.845797ms)
+✔ a mocked complete scan checks nested manifest, lockfile, and versions (5.227979ms)
+✔ truncated tree missing root documentation is unavailable, not a false warning (0.159099ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.935981
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repodoctor-web@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.28 kB
+dist/assets/index-B-M-O5t1.css    5.64 kB │ gzip:  1.95 kB
+dist/assets/index-D9rnxOmx.js   233.13 kB │ gzip: 72.53 kB
+✓ built in 2.05s
