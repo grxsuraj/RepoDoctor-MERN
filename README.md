@@ -1,8 +1,46 @@
-# RepoDoctor — Repository Readiness Inspector
+<div align="center">
 
-A MERN application that helps developers inspect public GitHub repositories before attempting local setup. It reads repository metadata, file paths, npm manifests and lockfiles, then compares direct dependency versions with the npm registry. It never clones, installs or executes code from an inspected repository.
+# 🩺 RepoDoctor
 
-This is an independently implemented, AI-assisted MERN project for the Frigga Cloud Labs software developer internship assessment, developed by Suraj Pathan. ChatGPT assisted with the initial implementation; CodeZero was used for codebase exploration, startup debugging, scanner improvements, and integration verification.
+### Know what's inside before you run it.
+
+**Repository readiness inspector · Dependency intelligence · Evidence-based recommendations**
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-API-161B22?style=for-the-badge&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-00684A?style=for-the-badge&logo=mongodb&logoColor=white)
+![Tests](https://img.shields.io/badge/Scanner_tests-15%2F15-22C55E?style=for-the-badge)
+![CodeZero](https://img.shields.io/badge/AI_assisted-CodeZero-8B5CF6?style=for-the-badge)
+
+[Overview](#-overview) · [Product preview](#-product-preview) · [Architecture](#architecture) · [Run locally](#local-setup-windows-powershell) · [Verification](#tests-and-final-verification) · [Author](#-author)
+
+</div>
+
+---
+
+## ✨ Product preview
+
+### Repository inspector
+
+Enter a public GitHub repository URL to start a read-only inspection.
+
+![RepoDoctor inspector dashboard](docs/screenshots/inspector.webp)
+
+### Readiness report
+
+A saved ServerPulse inspection displayed in the redesigned dashboard: a weighted score, evidence-based checks, project statistics and actionable recommendations.
+
+![RepoDoctor ServerPulse readiness report](docs/screenshots/report.webp)
+
+> Real application screenshots, not design mockups. The account email is concealed in the inspector image. The report was originally scanned on 20 December 2026.
+
+## 🎯 Overview
+
+Cloning an unfamiliar repository can be frustrating when setup instructions, configuration files or dependency information are missing. RepoDoctor gives developers a concise, evidence-based view of setup readiness **before cloning, installing, or running repository code**.
+
+Built as an independent MERN application for the Frigga Cloud software developer internship assessment. ChatGPT assisted with the initial implementation; CodeZero helped explore the codebase, debug startup, improve scanner correctness, verify API workflows and redesign the frontend.
 
 ## Features
 
@@ -13,11 +51,12 @@ This is an independently implemented, AI-assisted MERN project for the Frigga Cl
 - Direct dependency version comparisons from npm lockfiles or exact declared versions. Missing evidence stays unavailable rather than being guessed.
 - One retry for transient npm registry failures; rate limit and timeout handling.
 - MongoDB history, scoped to the signed-in user.
-- Responsive React dashboard with scan history and individual reports.
+- Responsive dark-violet React dashboard with animated readiness score, loading skeletons, expandable check evidence, dependency search/status filters and scan history.
+- Framer Motion transitions, Lucide icons, ambient gradient and spotlight effects with reduced-motion support.
 
 ## Technology stack
 
-- **Frontend:** React, Vite, JavaScript and CSS.
+- **Frontend:** React 19, Vite, JavaScript, CSS, Framer Motion and Lucide React.
 - **Backend:** Node.js, Express and JavaScript.
 - **Database:** MongoDB Atlas / MongoDB with Mongoose.
 - **Authentication:** salted scrypt password hashing and HS256 JWT.
@@ -25,6 +64,8 @@ This is an independently implemented, AI-assisted MERN project for the Frigga Cl
 - **Testing:** Node.js built-in test runner with mocked external responses.
 
 ## Architecture
+
+The backend fetches only metadata and relevant repository content. The frontend presents the computed result; MongoDB persists users and reports by owner.
 
 ```mermaid
 flowchart LR
@@ -49,7 +90,14 @@ flowchart LR
 
 Requirements: Node 22.12+ (or Node 20.19+), npm, MongoDB Atlas or local MongoDB. If PowerShell blocks npm.ps1, use npm.cmd instead.
 
-Clone this repository, then run the following from the project root:
+Clone this repository and enter the project folder:
+
+```powershell
+git clone https://github.com/grxsuraj/RepoDoctor-MERN.git
+cd RepoDoctor-MERN
+```
+
+Start the backend:
 
 ```powershell
 cd server
@@ -94,7 +142,19 @@ Protected routes require Authorization: Bearer TOKEN. The demo holds the token i
 
 ## Scoring
 
-Each check has a published weight, totaling 100 potential points: README (10), license (8), ignore rules (8), npm manifests (12), lockfiles (12), launch commands (12), frontend build (10), test scripts (10), environment templates (8), dependency freshness (10).
+| Setup check | Weight |
+|---|---:|
+| README | 10 |
+| License | 8 |
+| Git ignore rules | 8 |
+| npm manifests | 12 |
+| Lockfiles | 12 |
+| Launch commands | 12 |
+| Frontend build | 10 |
+| Test commands | 10 |
+| Environment template | 8 |
+| Dependency freshness | 10 |
+| **Total potential points** | **100** |
 
 Passed checks earn their full weight. Warnings earn zero. Unavailable and non-applicable checks are excluded from the denominator. The result is round(earned / applicable weight × 100). There is no score if no checks are assessable. A warning is a setup suggestion, not a proof of a bug or security vulnerability.
 
@@ -113,7 +173,7 @@ The developer confirmed MongoDB Atlas connection and a live scan of ServerPulse 
 
 A local scan of [ServerPulse](https://github.com/grxsuraj/ServerPulse) on 20 December 2026 produced **61/100** (56 of 92 applicable points), discovered one nested npm manifest and compared five direct dependencies. The README, npm manifest, lockfile, launch and build checks passed; license, root ignore rules, test command and dependency freshness needed attention. The environment template check was not applicable. Version comparisons are a point-in-time observation and may change. The readiness score is not a security or runtime audit.
 
-The repository can be demonstrated locally using the setup steps above.
+The screenshots above show this saved report in the redesigned UI. Start a fresh scan locally to get current data.
 
 ## Known limitations
 
@@ -127,4 +187,20 @@ The repository can be demonstrated locally using the setup steps above.
 
 ## CodeZero documentation
 
-Four actual CodeZero activities are documented in [CODEZERO-WORKLOG.md](CODEZERO-WORKLOG.md): architecture inspection, JWT/MongoDB startup debugging, version comparison fixes and regression tests, and live API integration checks. The worklog distinguishes the developer's and independent test verification from CodeZero-reported results.
+Five actual CodeZero activities are documented in [CODEZERO-WORKLOG.md](CODEZERO-WORKLOG.md): architecture inspection, JWT/MongoDB startup debugging, version comparison fixes and regression tests, live API integration checks, and responsive frontend redesign. The worklog distinguishes developer observations and independent test verification from CodeZero-reported results.
+
+For the frontend redesign, CodeZero reported a successful production build and 15/15 backend tests. The developer supplied actual inspector and saved-report screenshots after the redesign. Full browser-based regression testing of every animation, filter and mobile layout was not independently performed.
+
+## 👨‍💻 Author
+
+**Suraj Pathan** — Final-year B.E. Artificial Intelligence & Data Science, Dr. D. Y. Patil College of Engineering, Pune.
+
+[GitHub — @grxsuraj](https://github.com/grxsuraj)
+
+---
+
+<div align="center">
+
+Built to make repository setup easier to understand. **Inspect first. Run with context.**
+
+</div>
