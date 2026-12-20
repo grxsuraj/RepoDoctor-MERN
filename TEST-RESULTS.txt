@@ -1,3 +1,34 @@
+Final scanner regression run — 20 December 2026
+Source: GitHub commit 609d3dd (server/src/scan.js and server/test/scan.test.js)
+Command: node --test test/scan.test.js (isolated ESM project)
+
+✔ accepts exact public GitHub repository URLs (1.900699ms)
+✔ rejects unsafe and non-repository URL forms (0.552492ms)
+✔ discovers nested manifests and excludes generated directories (12.820172ms)
+✔ compares numeric stable versions, rejects range and prerelease (0.426345ms)
+✔ rejects leading-zero versions and compares large numeric components exactly (0.197449ms)
+✔ uses exact lockfile versions and does not invent unresolved versions (0.215691ms)
+✔ reads npm v1 and v2 lockfile dependency versions (0.1517ms)
+✔ excludes not applicable and unavailable checks from score (0.171518ms)
+✔ counts dependency freshness once when multiple dependencies are outdated (1.189628ms)
+✔ frontend dev script passes launch validation (0.388319ms)
+✔ dependency lookup failure is unavailable but other entries survive (1.454551ms)
+✔ transient lookup retries once (306.623819ms)
+✔ permanent lookup failures do not retry (0.589025ms)
+✔ a mocked complete scan checks nested manifest, lockfile, and versions (8.984584ms)
+✔ truncated tree missing root documentation is unavailable, not a false warning (1.75363ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.683036
+
+
+Initial implementation test and frontend build output (historical baseline, before scanner improvements):
+
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
 > repodoctor-api@1.0.0 test

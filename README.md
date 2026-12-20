@@ -2,7 +2,7 @@
 
 A MERN application that helps developers inspect public GitHub repositories before attempting local setup. It reads repository metadata, file paths, npm manifests and lockfiles, then compares direct dependency versions with the npm registry. It never clones, installs or executes code from an inspected repository.
 
-This implementation was newly generated from the project requirements with ChatGPT assistance, not copied from the earlier RepoScope-based prototype. CodeZero activities on this version must be performed and documented separately; prior prototype evidence does not establish that CodeZero was used on this implementation.
+This is an independently implemented, AI-assisted MERN project for the Frigga Cloud Labs software developer internship assessment, developed by Suraj Pathan. ChatGPT assisted with the initial implementation; CodeZero was used for codebase exploration, startup debugging, scanner improvements, and integration verification.
 
 ## Features
 
@@ -14,6 +14,15 @@ This implementation was newly generated from the project requirements with ChatG
 - One retry for transient npm registry failures; rate limit and timeout handling.
 - MongoDB history, scoped to the signed-in user.
 - Responsive React dashboard with scan history and individual reports.
+
+## Technology stack
+
+- **Frontend:** React, Vite, JavaScript and CSS.
+- **Backend:** Node.js, Express and JavaScript.
+- **Database:** MongoDB Atlas / MongoDB with Mongoose.
+- **Authentication:** salted scrypt password hashing and HS256 JWT.
+- **External data:** GitHub REST API and npm Registry API.
+- **Testing:** Node.js built-in test runner with mocked external responses.
 
 ## Architecture
 
@@ -40,7 +49,7 @@ flowchart LR
 
 Requirements: Node 22.12+ (or Node 20.19+), npm, MongoDB Atlas or local MongoDB. If PowerShell blocks npm.ps1, use npm.cmd instead.
 
-From the extracted project folder:
+Clone this repository, then run the following from the project root:
 
 ```powershell
 cd server
@@ -96,25 +105,26 @@ npm.cmd test --prefix server
 npm.cmd run build --prefix client
 ```
 
-Automated tests use mock network responses, not live external services. Before submission, independently run the following manual workflows and record actual outcomes:
+Automated scanner tests use mocked network responses, not live external services. The final scanner test suite was run independently against the source retrieved from GitHub on 20 December 2026: **15 passed, 0 failed**. See [TEST-RESULTS.txt](TEST-RESULTS.txt).
 
-1. Register and log in, then scan a known public npm repository.
-2. Scan a repository containing frontend/package.json and verify its direct dependency entries against its lockfile.
-3. Submit an invalid or nonexistent repository URL; confirm a useful error.
-4. Check history after refreshing and reopening a report.
-5. Sign up a second test user and confirm reports are isolated.
-6. Take new screenshots of this application; do not use screenshots of the old prototype.
+The developer confirmed MongoDB Atlas connection and a live scan of ServerPulse through the web interface. CodeZero also reported a live five-workflow integration check using two temporary accounts against the running API and MongoDB: invalid URL (400), unauthenticated requests (401), scan creation (201), owner retrieval/history, and cross-user report denial (404). The integration run was reported by CodeZero; it is not a separately rerun independent integration test.
+
+## Example report
+
+A local scan of [ServerPulse](https://github.com/grxsuraj/ServerPulse) on 20 December 2026 produced **61/100** (56 of 92 applicable points), discovered one nested npm manifest and compared five direct dependencies. The README, npm manifest, lockfile, launch and build checks passed; license, root ignore rules, test command and dependency freshness needed attention. The environment template check was not applicable. Version comparisons are a point-in-time observation and may change. The readiness score is not a security or runtime audit.
+
+The repository can be demonstrated locally using the setup steps above.
 
 ## Known limitations
 
 - Public GitHub repositories only; GitHub/npm network availability and rate limits affect results.
 - Static readiness heuristics, not a vulnerability scanner or a guarantee an application builds or runs.
 - Checks are limited to twelve npm manifests, eighty direct dependency entries and 1.5 MB per manifest or lockfile. Truncated or incomplete evidence is reported.
-- No execution of source code; no Python/pip version comparison, transitive dependency audit, yarn/pnpm lockfile parsing, or complex semver/workspace range resolution. Stable exact versions only; unresolvable ranges and prereleases are unavailable.
+- No execution of source code; no Python/pip version comparison, transitive dependency audit, yarn/pnpm lockfile parsing, or complex semver/workspace range resolution. Stable exact versions only; unresolvable ranges and prereleases are unavailable. Nested manifests without their own adjacent lockfile are not associated with a root workspace lockfile.
 - The latest registry release may include breaking changes; upgrades require independent compatibility testing.
 - In a multi-instance production deployment, replace the in-memory rate limiter, add operational monitoring and consider stronger authentication/session management.
 - Local development needs a reachable MongoDB server; live integration must be checked with your own configuration.
 
 ## CodeZero documentation
 
-The assessment requests 3–5 actual activities using CodeZero and independent verification. Use the checklist in CODEZERO-WORKLOG.md to document work as it happens. Do not report suggested activities as completed.
+Four actual CodeZero activities are documented in [CODEZERO-WORKLOG.md](CODEZERO-WORKLOG.md): architecture inspection, JWT/MongoDB startup debugging, version comparison fixes and regression tests, and live API integration checks. The worklog distinguishes the developer's and independent test verification from CodeZero-reported results.
