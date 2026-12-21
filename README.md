@@ -4,17 +4,32 @@
 
 ### Know what's inside before you run it.
 
-**Repository readiness inspector · Dependency intelligence · Evidence-based recommendations**
+**A MERN-powered readiness inspector for public GitHub repositories.**  
+Understand setup gaps, dependency freshness and practical next steps — without executing repository code.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-API-161B22?style=for-the-badge&logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-00684A?style=for-the-badge&logo=mongodb&logoColor=white)
-![Tests](https://img.shields.io/badge/Scanner_tests-15%2F15-22C55E?style=for-the-badge)
-![CodeZero](https://img.shields.io/badge/AI_assisted-CodeZero-8B5CF6?style=for-the-badge)
+[![Launch live demo](https://img.shields.io/badge/LAUNCH_LIVE_DEMO-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://repo-doctor-mern.vercel.app/)
+[![API health](https://img.shields.io/badge/API_HEALTH-059669?style=for-the-badge&logo=render&logoColor=white)](https://repodoctor-api-ruze.onrender.com/api/health)
+[![Development worklog](https://img.shields.io/badge/DEVELOPMENT_WORKLOG-313244?style=for-the-badge&logo=github&logoColor=white)](CODEZERO-WORKLOG.md)
 
-[Live demo](https://repo-doctor-mern.vercel.app/) · [Overview](#-overview) · [Product preview](#-product-preview) · [Architecture](#architecture) · [Run locally](#local-setup-windows-powershell) · [Verification](#tests-and-final-verification) · [Author](#-author)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-API-161B22?style=flat-square&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-00684A?style=flat-square&logo=mongodb&logoColor=white)
+![CodeZero](https://img.shields.io/badge/AI_assisted-CodeZero-8B5CF6?style=flat-square)
+
+<table>
+<tr>
+<td align="center"><h2>10</h2>Readiness checks</td>
+<td align="center"><h2>15/15</h2>Scanner tests passed*</td>
+<td align="center"><h2>5</h2>Code0 activities documented</td>
+<td align="center"><h2>0</h2>Repository code execution</td>
+</tr>
+</table>
+
+<sub>*Recorded scanner regression run, 20 December 2026. See the test evidence below.</sub>
+
+[Product preview](#-product-preview) · [Overview](#-overview) · [Architecture](#architecture) · [Quick start](#local-setup-windows-powershell) · [Testing](#tests-and-final-verification) · [Code0 worklog](#codezero-documentation) · [Author](#-author)
 
 </div>
 
@@ -30,13 +45,16 @@ Register or sign in using your own test account, enter a public GitHub repositor
 
 ## ✨ Product preview
 
-### Repository inspector
+> [!TIP]
+> Try the live inspector with a small public repository such as [ServerPulse](https://github.com/grxsuraj/ServerPulse). The scan is read-only and its recommendations include supporting evidence.
+
+### 01 · Inspect a repository
 
 Enter a public GitHub repository URL to start a read-only inspection.
 
 ![RepoDoctor inspector dashboard](docs/screenshots/inspector.webp)
 
-### Readiness report
+### 02 · Understand the results
 
 A saved ServerPulse inspection displayed in the redesigned dashboard: a weighted score, evidence-based checks, project statistics and actionable recommendations.
 
@@ -52,6 +70,17 @@ Built as an independent MERN application for the Frigga Cloud software developer
 
 ## Features
 
+| Capability | What it delivers |
+|---|---|
+| 🔍 Static repository inspection | Setup checks without cloning, installing or running external code |
+| 📦 Dependency intelligence | Compare direct, resolvable npm package versions with the registry |
+| 📊 Weighted readiness score | Transparent scoring with evidence and actionable suggestions |
+| 🗂️ Personal scan history | Retrieve previous reports belonging to the signed-in user |
+| 🎨 Interactive dashboard | Animated metrics, expandable evidence, search and status filters |
+
+<details>
+<summary><b>Explore the implementation details</b></summary>
+
 - Email registration and sign-in, using salted scrypt password hashes and short-lived JWTs.
 - Public GitHub repository URL validation and static inspection.
 - Nested npm manifest discovery, excluding generated directories.
@@ -61,6 +90,8 @@ Built as an independent MERN application for the Frigga Cloud software developer
 - MongoDB history, scoped to the signed-in user.
 - Responsive dark-violet React dashboard with animated readiness score, loading skeletons, expandable check evidence, dependency search/status filters and scan history.
 - Framer Motion transitions, Lucide icons, ambient gradient and spotlight effects with reduced-motion support.
+
+</details>
 
 ## Technology stack
 
@@ -93,6 +124,24 @@ flowchart LR
 | server/test/scan.test.js | Unit and mocked scan regression tests |
 | client/src/main.jsx | React authentication, inspector, report and history |
 | client/src/style.css | Responsive styling |
+
+## Inspection workflow
+
+```mermaid
+flowchart TD
+    A[Sign in or register] --> B[Submit public GitHub URL]
+    B --> C{Valid repository URL?}
+    C -->|No| D[Return validation error]
+    C -->|Yes| E[Fetch GitHub metadata and file tree]
+    E --> F[Discover npm manifests and lockfiles]
+    F --> G[Compare versions with npm registry]
+    G --> H[Evaluate weighted readiness rules]
+    H --> I[Save owner-scoped report in MongoDB]
+    I --> J[Render report and recommendations]
+    J --> K[Open saved scan history]
+    classDef accent fill:#2e2150,stroke:#a78bfa,color:#fff;
+    class A,B,J,K accent;
+```
 
 ## Local setup (Windows PowerShell)
 
@@ -179,6 +228,10 @@ The developer confirmed MongoDB Atlas connection and a live scan of ServerPulse 
 
 ## Example report
 
+| Recorded repository | Setup readiness | Applicable points | npm projects | Direct dependencies compared |
+|---|---:|---:|---:|---:|
+| [ServerPulse](https://github.com/grxsuraj/ServerPulse) | **61/100** | 56/92 | 1 | 5 |
+
 A local scan of [ServerPulse](https://github.com/grxsuraj/ServerPulse) on 20 December 2026 produced **61/100** (56 of 92 applicable points), discovered one nested npm manifest and compared five direct dependencies. The README, npm manifest, lockfile, launch and build checks passed; license, root ignore rules, test command and dependency freshness needed attention. The environment template check was not applicable. Version comparisons are a point-in-time observation and may change. The readiness score is not a security or runtime audit.
 
 The screenshots above show this saved report in the redesigned UI. Start a fresh scan locally to get current data.
@@ -195,15 +248,25 @@ The screenshots above show this saved report in the redesigned UI. Start a fresh
 
 ## CodeZero documentation
 
+[![Open full Code0 worklog](https://img.shields.io/badge/READ_FULL_CODE0_WORKLOG-7C3AED?style=for-the-badge&logo=github&logoColor=white)](CODEZERO-WORKLOG.md)
+
+| Development activity | Contribution | Evidence / outcome |
+|---|---|---|
+| Architecture inspection | Traced React, Express, authentication and scan flow | Source review and architecture documentation |
+| Startup debugging | Diagnosed JWT validation and MongoDB connectivity | Developer observed successful startup |
+| Scanner correctness | Fixed version precision and validation edge cases | Independently run scanner tests: 15/15 |
+| Integration verification | Checked API validation, auth, persistence and user isolation | Code0-reported live tests; separate developer scan |
+| Dashboard redesign | Added responsive layout, animation and filtering | Real screenshots; Code0-reported production build |
+
 Five actual CodeZero activities are documented in [CODEZERO-WORKLOG.md](CODEZERO-WORKLOG.md): architecture inspection, JWT/MongoDB startup debugging, version comparison fixes and regression tests, live API integration checks, and responsive frontend redesign. The worklog distinguishes developer observations and independent test verification from CodeZero-reported results.
 
 For the frontend redesign, CodeZero reported a successful production build and 15/15 backend tests. The developer supplied actual inspector and saved-report screenshots after the redesign. Full browser-based regression testing of every animation, filter and mobile layout was not independently performed.
 
 ## 👨‍💻 Author
 
-**Suraj Pathan** — Final-year B.E. Artificial Intelligence & Data Science, Dr. D. Y. Patil College of Engineering, Pune.
+<table><tr><td align="center"><a href="https://github.com/grxsuraj"><img src="https://github.com/grxsuraj.png?size=120" width="96" alt="Suraj Pathan GitHub profile"/></a></td><td><b>Suraj Pathan</b><br/>Final-year B.E. — Artificial Intelligence &amp; Data Science<br/>Dr. D. Y. Patil College of Engineering, Pune<br/><a href="https://github.com/grxsuraj">GitHub · @grxsuraj</a></td></tr></table>
 
-[GitHub — @grxsuraj](https://github.com/grxsuraj)
+Developed for the Frigga Cloud software developer internship assessment, with transparent AI-assisted development evidence.
 
 ---
 
