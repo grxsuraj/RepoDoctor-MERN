@@ -14,11 +14,19 @@
 ![Tests](https://img.shields.io/badge/Scanner_tests-15%2F15-22C55E?style=for-the-badge)
 ![CodeZero](https://img.shields.io/badge/AI_assisted-CodeZero-8B5CF6?style=for-the-badge)
 
-[Overview](#-overview) · [Product preview](#-product-preview) · [Architecture](#architecture) · [Run locally](#local-setup-windows-powershell) · [Verification](#tests-and-final-verification) · [Author](#-author)
+[Live demo](https://repo-doctor-mern.vercel.app/) · [Overview](#-overview) · [Product preview](#-product-preview) · [Architecture](#architecture) · [Run locally](#local-setup-windows-powershell) · [Verification](#tests-and-final-verification) · [Author](#-author)
 
 </div>
 
 ---
+
+## 🚀 Live deployment
+
+- **Application:** [Open RepoDoctor](https://repo-doctor-mern.vercel.app/)
+- **Backend health:** [Render API status](https://repodoctor-api-ruze.onrender.com/api/health)
+- **Hosting:** Vercel (React frontend), Render (Express API), MongoDB Atlas (database).
+
+Register or sign in using your own test account, enter a public GitHub repository URL, and inspect the report and saved scan history. The developer confirmed that the deployed scan works after configuring the backend's read-only GitHub API token. The free backend may take a minute to wake after inactivity.
 
 ## ✨ Product preview
 
