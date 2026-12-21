@@ -82,6 +82,10 @@ small { display: block; color: var(--subtle); font-size: 12px }
 .input-wrap input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 13px }
 .input-wrap input:focus-visible { outline: 0 }
 .input-wrap input::placeholder { color: #686174 }
+.password-toggle { display: grid; flex: 0 0 auto; place-items: center; padding: 5px; border: 0; border-radius: 6px; color: #857c94; background: transparent; transition: color .18s, background .18s }
+.password-toggle:hover { color: #d3c4ff; background: rgba(139, 92, 246, .12) }
+.password-toggle:focus-visible { outline: 2px solid #b69aff; outline-offset: 1px }
+.confirm-password-field { overflow: hidden }
 .auth-submit { width: 100%; margin-top: 3px; min-height: 46px; font-size: 13px }
 .auth-submit svg:last-child { margin-left: auto }
 .auth-switch { padding-top: 21px; text-align: center; color: var(--muted); font-size: 12px }

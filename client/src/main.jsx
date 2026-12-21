@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {AnimatePresence,motion,useReducedMotion,useSpring,useTransform} from 'framer-motion';
-import {Activity,AlertCircle,ArrowDownRight,ArrowRight,ArrowUpRight,Check,ChevronDown,ChevronRight,Clock3,ExternalLink,FileCode2,Filter,GitBranch,History,LayoutDashboard,LoaderCircle,LockKeyhole,LogOut,Package,Search,ShieldCheck,Sparkles,Terminal,UserRound,X} from 'lucide-react';
+import {Activity,AlertCircle,ArrowDownRight,ArrowRight,ArrowUpRight,Check,ChevronDown,ChevronRight,Clock3,Eye,EyeOff,ExternalLink,FileCode2,Filter,GitBranch,History,LayoutDashboard,LoaderCircle,LockKeyhole,LogOut,Package,Search,ShieldCheck,Sparkles,Terminal,UserRound,X} from 'lucide-react';
 import './style.css';
 
 const API=import.meta.env.VITE_API_URL||'/api';
@@ -27,8 +27,8 @@ function SpotlightCard({as:Component='div',className='',children,...props}){
 
 function Auth({onLogin}){
   const reduced=useReducedMotion();
-  const [register,setRegister]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
-  async function submit(e){e.preventDefault();setBusy(true);setError('');try{onLogin(await request('/auth/'+(register?'register':'login'),{method:'POST',body:{email,password}}));}catch(e){setError(e.message);}finally{setBusy(false);}}
+  const [register,setRegister]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirmPassword,setConfirmPassword]=useState(''),[showPassword,setShowPassword]=useState(false),[showConfirmPassword,setShowConfirmPassword]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  async function submit(e){e.preventDefault();if(register&&password!==confirmPassword){setError('Passwords do not match');return;}setBusy(true);setError('');try{onLogin(await request('/auth/'+(register?'register':'login'),{method:'POST',body:{email,password}}));}catch(e){setError(e.message);}finally{setBusy(false);}}
   return <main className="auth-page">
     <motion.section className="auth-showcase" initial={reduced?false:{opacity:0,x:-20}} animate={{opacity:1,x:0}} transition={transition}>
       <Brand/><div className="showcase-copy"><span className="eyebrow"><Sparkles size={14}/> Repository intelligence</span><h1>Know what’s inside before you <span>run it.</span></h1><p>Get a clear picture of setup readiness, project structure, and dependency freshness — without executing untrusted code.</p>
@@ -39,11 +39,12 @@ function Auth({onLogin}){
       <div className="auth-card-heading"><div className="auth-icon"><LockKeyhole size={19}/></div><span className="eyebrow">Your workspace</span><h2>{register?'Create your account':'Welcome back'}</h2><p>{register?'Save inspections and revisit reports anytime.':'Sign in to pick up where you left off.'}</p></div>
       <form onSubmit={submit} className="auth-form">
         <label>Email address<span className="input-wrap"><UserRound size={17}/><input autoComplete="email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"/></span></label>
-        <label>Password<span className="input-wrap"><LockKeyhole size={17}/><input autoComplete={register?'new-password':'current-password'} type="password" required minLength={8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></span></label>
+        <label>Password<span className="input-wrap"><LockKeyhole size={17}/><input autoComplete={register?'new-password':'current-password'} type={showPassword?'text':'password'} required minLength={8} maxLength={128} value={password} onChange={e=>{setPassword(e.target.value);setError('');}} placeholder="At least 8 characters"/><button className="password-toggle" type="button" aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></span></label>
+        <AnimatePresence initial={false}>{register&&<motion.label className="confirm-password-field" key="confirm-password" initial={reduced?false:{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={reduced?undefined:{opacity:0,height:0}} transition={reduced?{duration:0}:transition}>Confirm password<span className="input-wrap"><LockKeyhole size={17}/><input autoComplete="new-password" type={showConfirmPassword?'text':'password'} required minLength={8} maxLength={128} value={confirmPassword} onChange={e=>{setConfirmPassword(e.target.value);setError('');}} placeholder="Enter your password again"/><button className="password-toggle" type="button" aria-label={showConfirmPassword?'Hide confirm password':'Show confirm password'} aria-pressed={showConfirmPassword} onClick={()=>setShowConfirmPassword(!showConfirmPassword)}>{showConfirmPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></span></motion.label>}</AnimatePresence>
         {error&&<ErrorNotice>{error}</ErrorNotice>}
         <motion.button whileHover={reduced?undefined:{y:-1}} whileTap={reduced?undefined:{scale:.99}} disabled={busy} className="button-primary auth-submit">{busy?<><LoaderCircle className="spin" size={17}/> Please wait</>:<>{register?'Create account':'Sign in'}<ArrowRight size={17}/></>}</motion.button>
       </form>
-      <div className="auth-switch">{register?'Already have an account?':'New to RepoDoctor?'} <button onClick={()=>{setRegister(!register);setError('');}}>{register?'Sign in':'Create account'}</button></div>
+      <div className="auth-switch">{register?'Already have an account?':'New to RepoDoctor?'} <button onClick={()=>{setRegister(!register);setError('');setConfirmPassword('');setShowConfirmPassword(false);}}>{register?'Sign in':'Create account'}</button></div>
       <div className="auth-foot"><ShieldCheck size={14}/> Your account credentials are protected</div>
     </motion.section>
     <div className="auth-footer">RepoDoctor <span>·</span> Repository readiness, clearly explained</div>
